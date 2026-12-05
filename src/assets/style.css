@@ -1,0 +1,181 @@
+/* 全局样式：深蓝科技风，配色和原单页保持一致 */
+:root {
+  color-scheme: dark;
+  --ink: #eff4ff;
+  --muted: #a1afc9;
+  --line: rgba(194, 215, 255, 0.24);
+  --blue: #4c89ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #03040b;
+  color: var(--ink);
+  font-family: Arial, 'Microsoft YaHei', sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #8ec8ff;
+  outline-offset: 4px;
+}
+
+/* 通用胶囊按钮（原单页的 pill 样式） */
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: #060e25a0;
+  padding: 10px 17px;
+  font-size: 11px;
+  letter-spacing: 0.055em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.25s;
+  backdrop-filter: blur(7px);
+  color: var(--ink);
+}
+.pill:hover {
+  border-color: #94bfff;
+  background: #17366d90;
+  box-shadow: 0 0 18px #477bff30;
+}
+
+/* 通用圆形按钮 */
+.circle-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #08112777;
+  display: inline-grid;
+  place-items: center;
+  transition: 0.25s;
+  color: var(--ink);
+  font-size: 16px;
+}
+.circle-btn:hover {
+  background: #335c99;
+  transform: scale(1.06);
+}
+.circle-btn.light {
+  background: #f0f5ff;
+  color: #061022;
+  border-color: #f0f5ff;
+}
+
+/* 小标题 */
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #a1b3d6;
+  margin: 0 0 12px;
+}
+
+/* 内页通用布局：列表、表单、详情、案例、可持续页共用 */
+.page {
+  padding: 40px 7% 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page-title {
+  font-size: 32px;
+  font-weight: 300;
+  margin: 0 0 8px;
+}
+.page-sub {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 28px;
+}
+
+/* Element Plus 深色适配：让表格、输入框、分页跟着深蓝主题走 */
+.el-table {
+  --el-table-bg-color: #08142a;
+  --el-table-tr-bg-color: #08142a;
+  --el-table-header-bg-color: #0d1e42;
+  --el-table-text-color: #dbe4f5;
+  --el-table-header-text-color: #a9c2f0;
+  --el-table-border-color: rgba(194, 215, 255, 0.24);
+  --el-table-row-hover-bg-color: #12294f;
+}
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  background-color: #08142a;
+  box-shadow: 0 0 0 1px rgba(194, 215, 255, 0.24) inset;
+}
+.el-input__inner,
+.el-textarea__inner,
+.el-select__placeholder {
+  color: #eff4ff;
+}
+.el-form-item__label {
+  color: #b1bdd3;
+}
+.el-pagination button,
+.el-pager li {
+  background: transparent;
+  color: #a1afc9;
+}
+.el-pager li.is-active {
+  color: #83b4ff;
+}
+.el-descriptions__label {
+  color: #a1b3d6 !important;
+}
+.el-descriptions__content {
+  color: #eff4ff !important;
+}
+.el-descriptions__body,
+.el-descriptions__table {
+  background-color: #08142a !important;
+}
+.el-descriptions__cell {
+  border-color: rgba(194, 215, 255, 0.24) !important;
+}
+.el-empty__description p {
+  color: #a1afc9;
+}
+.el-loading-mask {
+  background-color: rgba(3, 4, 11, 0.7);
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 28px 5% 60px;
+  }
+  .page-title {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
